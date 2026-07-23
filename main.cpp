@@ -61,7 +61,7 @@ public:
     Person() : name(""), username(""), password(""), phone("") {}
     Person(const string& n, const string& u, const string& p, const string& ph)
         : name(n), username(u), password(p), phone(ph) {}
-    virtual ~Person() {}   // virtual destructor simple
+    virtual ~Person() {}
 
     string getName()     const { return name; }
     string getUsername() const { return username; }
@@ -73,7 +73,7 @@ public:
     void setPassword(const string& p) { password = p; }
     void setPhone(const string& ph)   { phone = ph; }
 
-    virtual void displayInfo() const = 0; // pure virtual
+    virtual void displayInfo() const = 0;
 
     bool checkLogin(const string& u, const string& p) const {
         return (username == u && password == p);
@@ -297,7 +297,7 @@ void loadFromCSV(TripManager& tm) {
     ifstream pf(PASSENGER_FILE);
     if (pf.is_open()) {
         string line;
-        getline(pf, line); // skip header
+        getline(pf, line);
         while (getline(pf, line)) {
             if (line.empty()) continue;
             vector<string> parts = split(line, ',');
@@ -312,7 +312,7 @@ void loadFromCSV(TripManager& tm) {
     ifstream df(DRIVER_FILE);
     if (df.is_open()) {
         string line;
-        getline(df, line); // skip header
+        getline(df, line);
         while (getline(df, line)) {
             if (line.empty()) continue;
             vector<string> parts = split(line, ',');
@@ -329,7 +329,7 @@ void loadFromCSV(TripManager& tm) {
     int maxID = 999;
     if (tf.is_open()) {
         string line;
-        getline(tf, line); // skip header
+        getline(tf, line);
         while (getline(tf, line)) {
             if (line.empty()) continue;
             vector<string> parts = split(line, ',');
@@ -760,7 +760,7 @@ int main() {
             if (logged) {
                 cout << "Login successful.\n";
                 cout << "========================================\n";
-                if (dynamic_cast<Admin*>(logged))   // dynamic_cast only for admin (acceptable)
+                if (dynamic_cast<Admin*>(logged))
                     adminMenu(manager);
                 else if (dynamic_cast<Passenger*>(logged))
                     passengerMenu(manager, user);
